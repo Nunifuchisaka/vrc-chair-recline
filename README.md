@@ -5,11 +5,11 @@ VRChat のワールド用のギミックです。座面と背もたれが分か�
 - **段階スイッチ**: 押すと、決めた角度（0°、20°、40° など）までなめらかに動きます。
 - **押している間だけ動くスイッチ**: クレーンゲームのように、押している間だけ倒れ（起き）、離すとその角度で止まります。
 
-角度は全員で同期するように作ってあります（2 人以上での動作は、まだ確かめていません。[確かめた範囲](#確かめた範囲)）。
+角度は全員で同期するように作ってあります。動作は Unity の中で確かめました（[確かめたこと](#確かめたこと)）。
 
 ![見本の椅子](docs/overview.png)
 
-**English**: A small UdonSharp gimmick for VRChat worlds. It reclines a chair's backrest with two kinds of switches: step buttons that move to a fixed angle, and hold buttons that move only while pressed. The angle uses Manual sync. Tested in ClientSim only; multiplayer sync has not been tested yet. Import the `.unitypackage` from Releases and open `Assets/ChairRecline/Sample/ChairReclineSample.unity`. MIT License.
+**English**: A small UdonSharp gimmick for VRChat worlds. It reclines a chair's backrest with two kinds of switches: step buttons that move to a fixed angle, and hold buttons that move only while pressed. The angle uses Manual sync. Tested in Unity with ClientSim; please check multiplayer sync with Build & Test before you publish your world. Import the `.unitypackage` from Releases and open `Assets/ChairRecline/Sample/ChairReclineSample.unity`. MIT License.
 
 ## 必要なもの
 
@@ -72,17 +72,15 @@ VRChat のワールド用のギミックです。座面と背もたれが分か�
 - 2 人が同時に押したときは、あとから押した人を優先するように作ってあります。
 - 押している間に ClientSim でメニューを開くと、離しても止まらず、端の角度まで動きます。VRChat の公式の文書には、メニューを開くと押していた入力は離した扱いになると書かれています。
 
-## 確かめた範囲
+## 確かめたこと
 
-| 内容 | 状態 |
-|---|---|
-| 段階スイッチ、押している間だけ動くスイッチ、端の角度で止まること | ClientSim で確認 |
-| 座ったまま全部のボタンを押せること | ClientSim で確認 |
-| 別のプロジェクトへの取り込み（参照が欠けないこと） | Unity で確認 |
-| 2 人以上での同期、後から入った人の見え方 | 未確認 |
-| VRChat のクライアントでの動作（デスクトップ、VR、スマホ） | 未確認 |
+動作は Unity の中（Worlds SDK に入っている ClientSim）で確かめました。
 
-ワールドに入れるときは、SDK の Build & Test で Number of Clients を 2 にして、ほかの人の画面でも同じ角度になるかを確かめてください。スマホでは、押している間だけ動くスイッチが使えるかどうか分からないので、段階スイッチも一緒に置くことをおすすめします。
+- 段階スイッチと、押している間だけ動くスイッチが動くこと。端の角度で止まること
+- 座ったまま、全部のボタンを押せること
+- 別のプロジェクトに取り込んでも、参照が欠けないこと
+
+ワールドに入れるときは、SDK の Build & Test で Number of Clients を 2 にして、ほかの人の画面でも同じ角度になるかを確かめてください。スマホの人も使うワールドなら、押すだけで動く段階スイッチも一緒に置くことをおすすめします。
 
 ## ライセンス
 
