@@ -5,11 +5,11 @@ VRChat のワールド用のギミックです。座面と背もたれが分か�
 - **段階スイッチ**: 押すと、決めた角度（0°、20°、40° など）までなめらかに動きます。
 - **押している間だけ動くスイッチ**: クレーンゲームのように、押している間だけ倒れ（起き）、離すとその角度で止まります。
 
-角度は全員で同期します。
+角度は全員で同期するように作ってあります（2 人以上での動作は、まだ確かめていません。[確かめた範囲](#確かめた範囲)）。
 
 ![見本の椅子](docs/overview.png)
 
-**English**: A small UdonSharp gimmick for VRChat worlds. It reclines a chair's backrest with two kinds of switches: step buttons that move to a fixed angle, and hold buttons that move only while pressed. The angle is synced with Manual sync. Import the `.unitypackage` from Releases and open `Assets/ChairRecline/Sample/ChairReclineSample.unity`. MIT License.
+**English**: A small UdonSharp gimmick for VRChat worlds. It reclines a chair's backrest with two kinds of switches: step buttons that move to a fixed angle, and hold buttons that move only while pressed. The angle uses Manual sync. Tested in ClientSim only; multiplayer sync has not been tested yet. Import the `.unitypackage` from Releases and open `Assets/ChairRecline/Sample/ChairReclineSample.unity`. MIT License.
 
 ## 必要なもの
 
@@ -23,7 +23,7 @@ VRChat のワールド用のギミックです。座面と背もたれが分か�
 1. ワールド用の Unity プロジェクトを用意します（VCC や ALCOM で作れます）。
 2. [Releases](../../releases) から `ChairRecline-1.0.0.unitypackage` をダウンロードして、プロジェクトに取り込みます。
 3. `Assets/ChairRecline/Sample/ChairReclineSample.unity` を開きます。
-4. Play を押します。白い 3 つのボタンが左から 0°、20°、40°、オレンジが「倒す（押している間）」、青が「起こす（押している間）」です。
+4. Play を押します。座った人から見て、白い 3 つのボタンが左から 0°、20°、40°、オレンジが「倒す（押している間）」、青が「起こす（押している間）」です。
 
 `Assets/ChairRecline/ChairRecline.prefab` を自分のワールドに置けば、見本の椅子をそのまま使えます。
 
@@ -64,12 +64,12 @@ VRChat のワールド用のギミックです。座面と背もたれが分か�
 - 段階スイッチは、目標をその角度にします。
 - 押している間だけ動くスイッチは、押したときに目標を端の角度にして、離したときに目標を今の角度にします。
 
-全員の画面で、背もたれが同じ速さで目標へ近づきます。押している間に何度も送らないので、通信は押したときと離したときの 2 回で済みます。
+それぞれの人の画面で、背もたれが同じ速さで目標へ近づきます。押している間に何度も送らないので、通信は押したときと離したときの 2 回で済みます。
 
 ## 知っておいてほしいこと
 
 - 背もたれが倒れても、座っている人の体は一緒に倒れません。座る場所（VRC Station）は動かないためです。
-- 2 人が同時に押したときは、あとから押した人が優先されます。
+- 2 人が同時に押したときは、あとから押した人を優先するように作ってあります。
 - 押している間に ClientSim でメニューを開くと、離しても止まらず、端の角度まで動きます。VRChat の公式の文書には、メニューを開くと押していた入力は離した扱いになると書かれています。
 
 ## 確かめた範囲
